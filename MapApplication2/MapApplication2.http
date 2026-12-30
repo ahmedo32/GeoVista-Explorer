@@ -1,0 +1,27 @@
+@host = http://localhost:5100
+
+GET {{host}}/api/geoentity
+
+###
+
+POST {{host}}/api/geoentity
+Content-Type: application/json
+
+{
+  "name": "Galata Tower",
+  "wkt": "POINT(28.974170 41.025661)"
+}
+
+###
+
+PUT {{host}}/api/geoentity/1
+Content-Type: application/json
+
+{
+  "name": "Galata Kulesi",
+  "wkt": "POINT(28.974170 41.025661)"
+}
+
+###
+
+DELETE {{host}}/api/geoentity/1

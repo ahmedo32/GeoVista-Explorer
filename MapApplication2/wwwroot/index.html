@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GeoVista Explorer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230f766e' d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css"
+          integrity="sha384-Jpg1uvTciFJuHq+90Ly0/2SKRT9yS5OhbIN5FuFoFWji9fc44ok8xxO88CJi8Z5W" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="map" role="application" aria-label="Map"></div>
+
+    <aside class="panel sidebar">
+        <header class="brand">
+            <span class="logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+            <div>
+                <h1>GeoVista Explorer</h1>
+                <p>Save the places and areas that matter</p>
+            </div>
+        </header>
+
+        <div class="tools">
+            <button type="button" id="addPoint" class="button primary" aria-pressed="false">+ Add point</button>
+            <button type="button" id="addPolygon" class="button primary" aria-pressed="false">+ Draw area</button>
+        </div>
+
+        <input type="search" id="search" class="field" placeholder="Search by name" aria-label="Search by name">
+
+        <div class="filters" role="group" aria-label="Filter by type">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="Point" aria-pressed="false">Points</button>
+            <button type="button" data-filter="Polygon" aria-pressed="false">Areas</button>
+        </div>
+
+        <ul id="placeList" class="place-list"></ul>
+        <p id="emptyState" class="empty" hidden></p>
+    </aside>
+
+    <p id="hint" class="hint" role="status" hidden></p>
+
+    <form id="editor" class="panel editor" hidden>
+        <h2 id="editorTitle"></h2>
+        <p id="editorDetails" class="details"></p>
+        <label for="placeName">Name</label>
+        <input type="text" id="placeName" class="field" maxlength="100" required autocomplete="off">
+        <div class="actions">
+            <button type="button" id="deleteButton" class="button danger">Delete</button>
+            <button type="button" id="cancelButton" class="button">Cancel</button>
+            <button type="submit" id="saveButton" class="button primary">Save</button>
+        </div>
+    </form>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ol@10.11.0/dist/ol.js"
+            integrity="sha384-rwbCGPbgxLkcQaFvIra1Vz3KBT1yBeF2/1VgLs/gCCNCJ61GHJGimHpkufVKcqap" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+</html>
